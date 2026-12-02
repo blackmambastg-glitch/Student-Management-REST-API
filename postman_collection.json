@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Student Management REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & DB Connectivity",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Get All Students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Search Students",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/students?search=Aarav",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students"],
+          "query": [{ "key": "search", "value": "Aarav" }]
+        }
+      }
+    },
+    {
+      "name": "Get Student By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    },
+    {
+      "name": "Register Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rollNumber\": \"CS2024099\",\n  \"fullName\": \"Kavya Menon\",\n  \"email\": \"kavya.menon@university.edu\",\n  \"phone\": \"9876501234\",\n  \"course\": \"B.Tech Computer Science\",\n  \"semester\": 4,\n  \"gpa\": 9.1,\n  \"status\": \"Active\",\n  \"address\": \"Kochi, Kerala\"\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rollNumber\": \"CS2024099\",\n  \"fullName\": \"Kavya Menon\",\n  \"email\": \"kavya.menon@university.edu\",\n  \"phone\": \"9876501234\",\n  \"course\": \"B.Tech Computer Science\",\n  \"semester\": 5,\n  \"gpa\": 9.3,\n  \"status\": \"Active\",\n  \"address\": \"Kochi, Kerala\"\n}"
+        },
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    }
+  ]
+}
